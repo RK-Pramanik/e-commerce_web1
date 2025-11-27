@@ -90,3 +90,24 @@ def processOrder(request):
 		)
 
 	return JsonResponse('Payment submitted..', safe=False)
+def productDetail(request, pk):
+	product = Product.objects.get(id=pk)
+	context = {'product': product}
+	return render(request, 'store/product_detail.html', context)
+
+def loginPage(request):
+    if request.method == 'POST':
+        username = request.POST['username']
+        password = request.POST['password']
+
+        user = authenticate(request, username=username, password=password)
+        if user is not None:
+            login(request, user)
+            return redirect('store')
+        else:
+            messages.error(request, "Invalid login credentials")
+
+    return render(request, 'accounts/login.html')
+from django.contrib.auth import authenticate, login
+from django.shortcuts import redirect
+from django.contrib import messages
